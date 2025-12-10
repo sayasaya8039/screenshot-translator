@@ -1,0 +1,219 @@
+/* 設定画面スタイル - モノトーンデザイン */
+
+:root {
+  --bg-main: #FFFFFF;
+  --bg-sub: #F5F5F5;
+  --text-main: #1A1A1A;
+  --text-sub: #666666;
+  --border: #E0E0E0;
+  --accent: #333333;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-main: #1A1A1A;
+    --bg-sub: #2D2D2D;
+    --text-main: #F5F5F5;
+    --text-sub: #A0A0A0;
+    --border: #404040;
+    --accent: #E0E0E0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans',
+               'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding: 32px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+/* プロバイダー選択カード */
+.provider-cards {
+  display: flex;
+  gap: 12px;
+}
+
+.provider-card {
+  flex: 1;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s;
+  background-color: var(--bg-main);
+}
+
+.provider-card:hover {
+  border-color: var(--text-sub);
+}
+
+.provider-card input[type="radio"] {
+  display: none;
+}
+
+.provider-card input[type="radio"]:checked ~ .provider-card-content {
+  color: var(--text-main);
+}
+
+.provider-card:has(input:checked) {
+  border-color: var(--accent);
+  background-color: var(--bg-sub);
+}
+
+.provider-card-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.provider-check {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  transition: all 0.2s;
+}
+
+.provider-card:has(input:checked) .provider-check {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--bg-main);
+}
+
+.provider-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.provider-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.provider-model {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--accent);
+}
+
+.input-group input::placeholder {
+  color: var(--text-sub);
+}
+
+.toggle-btn {
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--bg-sub);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.toggle-btn:hover {
+  background-color: var(--border);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 8px;
+}
+
+.hint a {
+  color: var(--text-sub);
+  text-decoration: underline;
+}
+
+.hint a:hover {
+  color: var(--text-main);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-primary {
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: var(--bg-main);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+.status {
+  font-size: 14px;
+  color: #4CAF50;
+}

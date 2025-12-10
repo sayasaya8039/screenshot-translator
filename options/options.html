@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>設定 - スクショ即翻訳＋要約</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>設定</h1>
+
+    <section class="section">
+      <h2>AI プロバイダー</h2>
+      <div class="provider-cards">
+        <label class="provider-card" data-provider="openai">
+          <input type="radio" name="aiProvider" value="openai" checked>
+          <div class="provider-card-content">
+            <div class="provider-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="provider-info">
+              <span class="provider-name">OpenAI</span>
+              <span class="provider-model">GPT-4o</span>
+            </div>
+          </div>
+        </label>
+        <label class="provider-card" data-provider="gemini">
+          <input type="radio" name="aiProvider" value="gemini">
+          <div class="provider-card-content">
+            <div class="provider-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="provider-info">
+              <span class="provider-name">Google Gemini</span>
+              <span class="provider-model">Gemini 2.0 Flash</span>
+            </div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>OpenAI API キー</h2>
+      <div class="input-group">
+        <input type="password" id="openaiKey" placeholder="sk-...">
+        <button type="button" class="toggle-btn" data-target="openaiKey">表示</button>
+      </div>
+      <p class="hint">
+        <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI ダッシュボード</a>から取得できます
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Google Gemini API キー</h2>
+      <div class="input-group">
+        <input type="password" id="geminiKey" placeholder="AIza...">
+        <button type="button" class="toggle-btn" data-target="geminiKey">表示</button>
+      </div>
+      <p class="hint">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>から取得できます
+      </p>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="saveBtn" class="btn-primary">保存</button>
+      <span id="status" class="status"></span>
+    </div>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>
