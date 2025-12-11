@@ -9,6 +9,7 @@ const saveBtn = document.getElementById('saveBtn');
 const statusEl = document.getElementById('status');
 const providerRadios = document.querySelectorAll('input[name="aiProvider"]');
 const toggleBtns = document.querySelectorAll('.toggle-btn');
+const openShortcutsBtn = document.getElementById('openShortcutsBtn');
 
 // 初期化
 async function init() {
@@ -55,11 +56,17 @@ function togglePassword(btn) {
   }
 }
 
+// Chromeショートカット設定を開く
+function openShortcutsPage() {
+  chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+}
+
 // イベントリスナー
 saveBtn.addEventListener('click', save);
 toggleBtns.forEach(btn => {
   btn.addEventListener('click', () => togglePassword(btn));
 });
+openShortcutsBtn.addEventListener('click', openShortcutsPage);
 
 // 初期化実行
 init();

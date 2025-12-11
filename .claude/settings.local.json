@@ -3,7 +3,11 @@
     "allow": [
       "Bash(dir:*)",
       "Bash(git config:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh auth status:*)",
+      "Bash(gh repo create:*)",
+      "Bash(pip install:*)"
     ]
   }
 }
